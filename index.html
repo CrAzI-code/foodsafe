@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodSafe AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<header>
+    <h1>Food Poision Detection</h1>
+    <p>AI-Powered Food Safety & Nutrition Analysis</p>
+</header>
+
+<!-- FEATURE SELECTOR -->
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('poison')">Poison Detection</button>
+    <button class="tab" onclick="switchTab('ingredients')">Ingredients</button>
+    <button class="tab" onclick="switchTab('nutrition')">Nutrition</button>
+    <button class="tab" onclick="switchTab('health')">Health Advice</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- LEFT: UPLOAD -->
+    <div class="upload glass">
+        <div class="upload-box" onclick="triggerUpload()">
+            <p>📷 Upload Food Image</p>
+            <span>Click or drag image</span>
+            <input type="file" id="imageInput" hidden>
+        </div>
+
+        <img id="preview">
+    </div>
+
+    <!-- RIGHT: RESULT -->
+    <div class="results glass">
+
+        <div class="result-header">
+            <h2 id="featureTitle">Poison Detection</h2>
+            <p id="confidence">Confidence: --</p>
+        </div>
+
+        <div class="result-body">
+
+            <div class="result-item">
+                <h4>Food</h4>
+                <p id="food">--</p>
+            </div>
+
+            <div class="result-item">
+                <h4>Status</h4>
+                <p id="status">--</p>
+            </div>
+
+            <div class="result-item">
+                <h4>Calories</h4>
+                <p id="calories">--</p>
+            </div>
+
+            <div class="result-item">
+                <h4>Protein</h4>
+                <p id="protein">--</p>
+            </div>
+
+        </div>
+
+        <!-- AI INSIGHT -->
+        <div class="insight">
+            <h3>AI Insight</h3>
+            <p id="insight">No analysis yet</p>
+        </div>
+
+    </div>
+
+</div>
+
+<button class="analyze-btn" onclick="analyzeImage()">Analyze Food</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
